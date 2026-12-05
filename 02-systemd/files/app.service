@@ -1,0 +1,16 @@
+[Unit]
+Description=@APP@ application
+Requires=@APP@-secrets.service
+After=@APP@-secrets.service
+
+[Service]
+User=@APP_USER@
+EnvironmentFile=/run/@APP@/secrets.env
+ExecStart=@APP_BIN@
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
